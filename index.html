@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#E7E9DF" />
+<title>DearMoment — Every Scan. Every Memory.</title>
+<meta name="description" content="Premium cards that unlock a personal digital moment — message, photos, music, voice note and a hidden surprise. Handcrafted in Bangladesh, delivered nationwide." />
+
+<!-- ============================================================= -->
+<!--  DEARMOMENT WEBSITE — single file. To go live:                -->
+<!--  drag this 'website' folder onto app.netlify.com/drop.        -->
+<!--  Edit your contact details in the CONFIG block (search CONFIG)-->
+<!-- ============================================================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --bg:#E7E9DF; --surface:#FAF8F0; --tint:#DCE0D2;
+  --rose:#B5654A; --rose2:#8C432E; --gold:#BC8A3C;
+  --ink:#27302A; --muted:#5E665C;
+  --hair:rgba(143,74,51,.24); --hair2:rgba(39,48,42,.11);
+  --grad:linear-gradient(120deg,#B5654A 0%,#C97A45 50%,#BC8A3C 100%);
+  --grad-soft:linear-gradient(135deg,#8C432E,#B5654A 55%,#C9904A);
+  --serif:'Fraunces',serif; --soft:'Fraunces',serif; --ui:'Jost',sans-serif;
+  --max:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:90px}
+body{background:linear-gradient(168deg,#EEF0E6 0%,#E7E9DF 42%,#EFE7D8 100%);color:var(--ink);font-family:var(--ui);font-weight:300;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;font-optical-sizing:auto}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:var(--rose);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1!important;transform:none!important}}
+
+/* atmosphere */
+.glow{position:fixed;border-radius:50%;filter:blur(100px);opacity:.55;pointer-events:none;z-index:0}
+.glow.g1{width:520px;height:520px;background:radial-gradient(circle,rgba(181,101,74,.26),transparent 70%);top:-180px;right:-120px}
+.glow.g2{width:600px;height:600px;background:radial-gradient(circle,rgba(150,160,110,.26),transparent 70%);top:42%;left:-240px}
+#grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;mix-blend-mode:multiply}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px;position:relative;z-index:2}
+.eyebrow{font-family:var(--ui);font-weight:500;letter-spacing:.36em;text-transform:uppercase;font-size:11.5px;color:var(--rose2)}
+.serif{font-family:var(--serif)}
+.lead{font-family:var(--soft);font-weight:400;font-size:clamp(20px,2.6vw,27px);line-height:1.5;color:#4c554b}
+.gold{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent} .it{font-style:italic}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--ui);font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:12px;padding:15px 30px;border-radius:40px;cursor:pointer;transition:transform .3s,box-shadow .3s,background .3s,color .3s;border:1px solid transparent;white-space:nowrap}
+.btn-gold{background:var(--grad);color:#fff;box-shadow:0 12px 28px rgba(143,74,51,.26)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(143,74,51,.36)}
+.btn-ghost{border-color:var(--hair);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--rose);color:var(--rose2)}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(231,233,223,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair2)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.2px}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-weight:600}
+.navlinks{display:flex;align-items:center;gap:38px}
+.navlinks a{position:relative;font-family:var(--ui);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#525a51;transition:color .25s}
+.navlinks a:hover{color:var(--rose2)}
+.nav-cta{display:flex;align-items:center;gap:18px}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+.burger span{width:24px;height:1.5px;background:var(--ink);transition:.3s}
+.mobile-menu{display:none}
+
+/* hero */
+.hero{position:relative;padding:150px 0 90px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(42px,6vw,76px);line-height:1.04;letter-spacing:-.5px;margin:22px 0 26px}
+.hero h1 .it{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-weight:500}
+.hero .lead{max-width:520px;margin-bottom:34px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap;font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero-meta span{display:flex;align-items:center;gap:9px}
+.hero-meta i{width:5px;height:5px;background:var(--gold);transform:rotate(45deg);display:inline-block}
+
+/* hero visual: dark phone + card on sage */
+.stage{position:relative;height:560px;display:flex;align-items:center;justify-content:center}
+.phone{position:relative;width:262px;height:540px;border-radius:42px;background:linear-gradient(160deg,#23241f,#0f100c);border:1px solid rgba(0,0,0,.2);box-shadow:0 40px 80px rgba(39,48,42,.26),inset 0 0 0 6px #050603;padding:14px;transform:rotate(4deg);z-index:2}
+.phone .notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:96px;height:22px;background:#050603;border-radius:0 0 14px 14px;z-index:4}
+.screen{height:100%;border-radius:30px;background:radial-gradient(circle at 50% 20%,#26271f,#0d0e0a 70%);overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 22px}
+.screen .ring{width:84px;height:84px;border-radius:50%;border:1px solid #C9876A;display:flex;align-items:center;justify-content:center;margin-bottom:18px;background:radial-gradient(circle,rgba(201,135,106,.18),transparent 70%)}
+.screen .ring span{font-family:var(--serif);font-size:34px;color:#E6B58E}
+.screen .nm{font-family:var(--serif);font-size:26px;margin-bottom:6px;color:#F1EFE2}
+.screen .oc{font-family:var(--ui);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#DDA17C;margin-bottom:20px}
+.screen .msg{font-family:var(--soft);font-size:16px;color:#cbcabb;line-height:1.5}
+.screen .bar{margin-top:20px;width:100%;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:10px;padding:0 12px}
+.screen .bar .play{width:0;height:0;border-left:9px solid #E6B58E;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.screen .bar .wave{flex:1;height:2px;background:linear-gradient(90deg,#C9876A 40%,rgba(255,255,255,.16) 40%)}
+.card-float{position:absolute;bottom:14px;left:6px;width:172px;height:232px;border-radius:14px;background:linear-gradient(160deg,#1d1e17,#0d0e0a);border:1px solid rgba(201,135,106,.32);box-shadow:0 26px 50px rgba(39,48,42,.24);transform:rotate(-9deg);z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
+.card-float .mono{font-family:var(--serif);font-size:40px;color:#E6B58E}
+.card-float .ln{width:46px;height:1px;background:#C9876A}
+.card-float .qr{width:62px;height:62px;border-radius:8px;background:#fff;padding:7px}
+.card-float .qr svg{width:100%;height:100%}
+.card-float .tg{font-family:var(--ui);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:#9a9a8c}
+
+/* generic section */
+section{position:relative;padding:96px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 56px}
+.sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:16px 0 14px}
+.sec-head p{color:var(--muted);font-family:var(--soft);font-weight:400;font-size:22px}
+.divider{width:64px;height:2px;background:var(--grad);margin:18px auto;border-radius:2px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none}
+
+/* statement */
+.statement{text-align:center}
+.statement p{font-family:var(--serif);font-weight:500;font-size:clamp(26px,4.4vw,46px);line-height:1.32;max-width:920px;margin:0 auto;letter-spacing:-.3px}
+.statement .muted-line{color:#AEB6A5}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{padding:30px 24px;border:1px solid var(--hair2);border-radius:16px;background:var(--surface);box-shadow:0 14px 34px rgba(39,48,42,.05);transition:border-color .3s,transform .3s,box-shadow .3s}
+.step:hover{border-color:var(--hair);transform:translateY(-4px);box-shadow:0 20px 44px rgba(39,48,42,.09)}
+.step .n{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--rose2)}
+.step h3{font-family:var(--ui);font-weight:500;letter-spacing:.04em;font-size:16px;margin:14px 0 8px}
+.step p{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* collection / pricing */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.tier{position:relative;border:1px solid var(--hair2);border-radius:20px;background:var(--surface);padding:38px 30px;display:flex;flex-direction:column;box-shadow:0 16px 38px rgba(39,48,42,.06);transition:transform .35s,border-color .35s,box-shadow .35s}
+.tier:hover{transform:translateY(-6px);border-color:var(--hair);box-shadow:0 26px 56px rgba(39,48,42,.10)}
+.tier.feat{border-color:var(--rose);background:linear-gradient(180deg,#EDF0E3,#FAF8F0);box-shadow:0 30px 64px rgba(143,74,51,.16)}
+.tier .ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-family:var(--ui);font-weight:600;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:6px 16px;border-radius:30px;white-space:nowrap}
+.tier .tname{font-family:var(--ui);font-weight:500;letter-spacing:.22em;text-transform:uppercase;font-size:13px;color:var(--muted)}
+.tier .price{font-family:var(--serif);font-size:50px;margin:14px 0 4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.tier .price small{font-size:18px;color:var(--muted);-webkit-text-fill-color:var(--muted);font-family:var(--ui)}
+.tier .tag{font-family:var(--soft);font-style:italic;font-size:18px;color:var(--rose2);margin-bottom:22px}
+.tier ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:28px;flex:1}
+.tier li{display:flex;gap:11px;font-size:14.5px;color:#414a40;line-height:1.45}
+.tier li::before{content:"";width:7px;height:7px;background:var(--rose);transform:rotate(45deg);margin-top:7px;flex:none}
+.tier .btn{width:100%;justify-content:center}
+.pricing-note{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;letter-spacing:.04em}
+
+/* occasions */
+.occ{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:840px;margin:0 auto}
+.occ span{font-family:var(--serif);font-size:21px;padding:12px 26px;border:1px solid var(--hair);border-radius:40px;color:#414a40;transition:.3s;cursor:default;background:var(--surface)}
+.occ span:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.occ span .it{color:var(--rose2)}
+.occ span:hover .it{color:#fff}
+
+/* experience features */
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.feat-list{display:flex;flex-direction:column;gap:6px}
+.feat-list .f{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--hair2)}
+.feat-list .f:last-child{border-bottom:0}
+.feat-list .fi{font-family:var(--serif);font-style:italic;color:var(--rose2);font-size:22px;width:34px;flex:none}
+.feat-list h4{font-family:var(--ui);font-weight:500;font-size:16px;margin-bottom:4px;letter-spacing:.02em}
+.feat-list p{font-size:14px;color:var(--muted)}
+.exp-visual{display:flex;justify-content:center}
+
+/* reactions */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.quote{border:1px solid var(--hair2);border-radius:16px;padding:30px;background:var(--surface);box-shadow:0 16px 38px rgba(39,48,42,.05)}
+.quote .stars{color:var(--rose);letter-spacing:3px;font-size:13px;margin-bottom:14px}
+.quote p{font-family:var(--soft);font-weight:400;font-size:21px;line-height:1.5;color:#3b443a;margin-bottom:18px}
+.quote .who{font-family:var(--ui);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--rose2)}
+
+/* order */
+.order-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.order-copy h2{font-family:var(--serif);font-size:clamp(30px,4vw,44px);line-height:1.12;margin:14px 0 16px}
+.order-copy .lead{margin-bottom:26px}
+.order-copy .ways{display:flex;flex-direction:column;gap:14px}
+.order-copy .way{display:flex;align-items:center;gap:14px;font-size:14px;color:#414a40;letter-spacing:.02em}
+.order-copy .way b{color:var(--rose2);font-weight:500}
+form{background:var(--surface);border:1px solid var(--hair2);border-radius:20px;padding:32px;box-shadow:0 20px 50px rgba(39,48,42,.07)}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:var(--ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;background:#F1F1E7;border:1px solid var(--hair2);border-radius:10px;padding:13px 15px;color:var(--ink);font-family:var(--ui);font-size:14px;font-weight:300;transition:border-color .25s,background .25s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--rose);background:#fff}
+.field input::placeholder,.field textarea::placeholder{color:#9ca093}
+.field textarea{resize:vertical;min-height:78px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .btn{width:100%;justify-content:center;margin-top:6px}
+.form-note{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
+
+/* FAQ */
+.faq{max-width:760px;margin:0 auto}
+.qa{border-bottom:1px solid var(--hair2)}
+.qa summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:var(--serif);font-size:22px;outline:none;transition:color .25s}
+.qa summary:hover{color:var(--rose2)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .pl{color:var(--rose);transition:transform .3s;font-family:var(--ui);font-weight:300;font-size:24px}
+.qa[open] summary .pl{transform:rotate(45deg)}
+.qa[open] p{animation:fadeDown .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.qa p{padding:0 0 22px;color:var(--muted);font-size:15.5px;line-height:1.7;max-width:660px}
+
+/* footer */
+footer{border-top:1px solid var(--hair2);padding:70px 0 40px;margin-top:40px;position:relative;z-index:2;background:var(--tint)}
+.foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;margin-bottom:46px}
+.foot-brand .brand{font-size:30px;margin-bottom:12px}
+.foot-brand p{color:var(--muted);font-family:var(--soft);font-style:italic;font-size:20px;max-width:300px}
+.foot-col h5{font-family:var(--ui);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose2);margin-bottom:16px}
+.foot-col a,.foot-col p{display:block;color:#525a51;font-size:14px;margin-bottom:10px;transition:color .2s}
+.foot-col a:hover{color:var(--rose2)}
+.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:26px;border-top:1px solid var(--hair2);font-size:12px;color:var(--muted);letter-spacing:.04em}
+
+/* floating mobile order */
+.float-order{position:fixed;bottom:20px;right:20px;z-index:40;display:none}
+
+/* ===== polish layer ===== */
+#pre{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s ease,visibility .7s ease}
+#pre.done{opacity:0;visibility:hidden}
+.pre-mark{position:relative;width:74px;height:74px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.pre-mark .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--hair);border-top-color:var(--rose);animation:spin 1s linear infinite}
+.pre-mark .dm{font-family:var(--serif);font-size:24px;color:var(--rose2)}
+#pre .wm{font-family:var(--ui);letter-spacing:.42em;text-transform:uppercase;font-size:10px;color:var(--muted)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:60;transition:width .12s linear}
+.navlinks a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--rose);transition:right .35s cubic-bezier(.2,.7,.2,1)}
+.navlinks a:hover::after,.navlinks a.active::after{right:0}
+.navlinks a.active{color:var(--rose2)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--rot))}50%{transform:translateY(-13px) rotate(var(--rot))}}
+.hero .phone{--rot:4deg;animation:floaty 6s ease-in-out infinite}
+.hero .card-float{--rot:-9deg;animation:floaty 6.8s ease-in-out infinite .5s}
+.sparkles{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:visible}
+.sparkles i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px rgba(188,138,60,.8);animation:spark linear infinite}
+@keyframes spark{0%{opacity:0;transform:translateY(10px) scale(.4)}25%{opacity:1}75%{opacity:.8}100%{opacity:0;transform:translateY(-72px) scale(1)}}
+.btn-gold{position:relative;overflow:hidden}
+.btn-gold::before{content:"";position:absolute;top:0;left:-120%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);transition:left .65s ease;pointer-events:none}
+.btn-gold:hover::before{left:150%}
+.marquee{border-top:1px solid var(--hair2);border-bottom:1px solid var(--hair2);padding:18px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:2;background:var(--tint);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:inline-flex;align-items:center;gap:30px;animation:scrollx 34s linear infinite;will-change:transform}
+.marquee span{font-family:var(--serif);font-style:italic;font-size:22px;color:#798173;display:inline-flex;align-items:center;gap:30px;white-space:nowrap}
+.marquee span::after{content:"\2726";color:var(--rose);font-style:normal;font-size:11px}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:8px}
+  .stage{height:520px;order:-1;margin-bottom:4px}
+  .exp-grid,.order-wrap{grid-template-columns:1fr;gap:38px}
+  .tiers,.quotes{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .navlinks{display:none}
+  .burger{display:flex}
+  .nav-cta .btn-gold{display:none}
+  .mobile-menu{display:block;position:fixed;inset:74px 0 auto 0;background:rgba(231,233,223,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--hair);transform:translateY(-120%);transition:transform .4s;z-index:45}
+  .mobile-menu.open{transform:translateY(0)}
+  .mobile-menu a{display:block;padding:18px 28px;border-bottom:1px solid var(--hair2);font-family:var(--ui);letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+  .float-order{display:block}
+  .foot-grid{flex-direction:column}
+  .field input,.field select,.field textarea{font-size:16px}
+  .glow.g2{display:none}
+  .glow.g1{width:340px;height:340px;opacity:.5}
+}
+@media(max-width:600px){
+  .wrap{padding:0 20px}
+  section{padding:64px 0}
+  .hero{padding:112px 0 52px}
+  .hero h1{font-size:clamp(33px,8.6vw,46px);margin:18px 0 22px}
+  .hero .lead{font-size:18px}
+  .hero-cta{flex-direction:column;gap:12px}
+  .hero-cta .btn{width:100%;justify-content:center}
+  .hero-meta{gap:14px 22px}
+  .stage{height:470px}
+  .phone{width:228px;height:452px;border-radius:38px}
+  .card-float{width:150px;height:202px;left:0}
+  .steps{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .tier{padding:30px 24px}
+  .tier .price{font-size:42px}
+  .sec-head{margin-bottom:42px}
+  .sec-head h2{font-size:clamp(28px,7.4vw,38px)}
+  .statement p{font-size:clamp(24px,7vw,34px)}
+  .brand{font-size:22px}
+  .occ{gap:10px}
+  .occ span{font-size:18px;padding:10px 18px}
+  form{padding:26px 20px}
+  .float-order{bottom:16px;right:16px;padding:13px 22px;box-shadow:0 8px 24px rgba(39,48,42,.18)}
+}
+@media(max-width:360px){
+  .hero h1{font-size:30px}
+  .phone{width:210px;height:420px}
+  .stage{height:436px}
+}
+</style>
+</head>
+<body>
+<div id="pre"><div class="pre-mark"><div class="ring"></div><span class="dm serif">DM</span></div><div class="wm">DearMoment</div></div>
+<div id="prog"></div>
+<div class="glow g1"></div><div class="glow g2"></div>
+<svg id="grain"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand">Dear<b>Moment</b></a>
+    <nav class="navlinks">
+      <a href="#how">How it works</a>
+      <a href="#collection">Collection</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#experience">The experience</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-gold" href="#order">Order now</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mmenu">
+    <a href="#how">How it works</a>
+    <a href="#collection">Collection</a>
+    <a href="#occasions">Occasions</a>
+    <a href="#experience">The experience</a>
+    <a href="#order" style="color:var(--rose2)">Order now</a>
+  </div>
+</header>
+
+<a id="top"></a>
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow rv">Premium QR experience cards · Bangladesh</div>
+      <h1 class="rv" style="transition-delay:.08s">Some gifts are opened.<br>Ours are <span class="it">unlocked.</span></h1>
+      <p class="lead rv" style="transition-delay:.16s">DearMoment turns a beautiful card into a private webpage — your message, favourite photos, a song, a voice note and a hidden surprise. One scan, and the moment begins.</p>
+      <div class="hero-cta rv" style="transition-delay:.24s">
+        <a class="btn btn-gold" href="#order">Make a moment</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <div class="hero-meta rv" style="transition-delay:.32s">
+        <span><i></i> Delivered nationwide</span>
+        <span><i></i> bKash / Nagad</span>
+        <span><i></i> From Tk 199</span>
+      </div>
+    </div>
+    <div class="stage rv" style="transition-delay:.2s">
+      <div class="sparkles" id="sparkles"></div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="ring"><span>O</span></div>
+          <div class="nm serif">Dear Oronika</div>
+          <div class="oc">Happy Anniversary</div>
+          <div class="msg">Three years, a thousand little moments, and you still surprise me every day…</div>
+          <div class="bar"><div class="play"></div><div class="wave"></div></div>
+        </div>
+      </div>
+      <div class="card-float">
+        <div class="mono serif">DM</div>
+        <div class="ln"></div>
+        <div class="qr" id="heroQR"></div>
+        <div class="tg">Scan me</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Birthdays</span><span>Anniversaries</span><span>For Couples</span><span>Graduations</span><span>Friendship</span><span>Corporate Gifting</span><span>Custom Memories</span>
+    <span>Birthdays</span><span>Anniversaries</span><span>For Couples</span><span>Graduations</span><span>Friendship</span><span>Corporate Gifting</span><span>Custom Memories</span>
+  </div>
+</div>
+
+<!-- ===================== STATEMENT ===================== -->
+<section class="statement">
+  <div class="wrap rv">
+    <p>You're not selling a card.<br><span class="muted-line">You're giving someone</span> a moment they can keep <span class="it gold">forever.</span></p>
+  </div>
+</section>
+
+<!-- ===================== HOW ===================== -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">The ritual</div>
+      <h2>How it works</h2>
+      <div class="divider"></div>
+      <p>From your idea to their happy tears in four simple steps.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n serif">01</div><h3>You order</h3><p>Choose a card and tell us the occasion — by DM or WhatsApp.</p></div>
+      <div class="step rv" style="transition-delay:.08s"><div class="n serif">02</div><h3>You share</h3><p>Send your photos, message and a song. A voice note, if you like.</p></div>
+      <div class="step rv" style="transition-delay:.16s"><div class="n serif">03</div><h3>We craft</h3><p>We build a private webpage and print your QR onto a premium card.</p></div>
+      <div class="step rv" style="transition-delay:.24s"><div class="n serif">04</div><h3>They scan</h3><p>They point their phone — and the whole moment opens up.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COLLECTION ===================== -->
+<section id="collection" style="background:linear-gradient(180deg,transparent 0%,#E7E5D3 32%,#EFE4D1 68%,transparent 100%)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">The collection</div>
+      <h2>A moment for every budget</h2>
+      <div class="divider"></div>
+      <p>Three tiers. Endless occasions. Every one unforgettable.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier rv">
+        <div class="tname">Basic</div>
+        <div class="price serif">Tk 199</div>
+        <div class="tag">a sweet little surprise</div>
+        <ul><li>Personal message</li><li>Up to 5 photos</li><li>One song</li><li>Premium printed card</li></ul>
+        <a class="btn btn-ghost" href="#order">Choose Basic</a>
+      </div>
+      <div class="tier feat rv" style="transition-delay:.08s">
+        <div class="ribbon">Most loved</div>
+        <div class="tname">Premium</div>
+        <div class="price serif">Tk 499</div>
+        <div class="tag">our signature experience</div>
+        <ul><li>Everything in Basic</li><li>Full photo gallery</li><li>Recorded voice note</li><li>Countdown + hidden surprise</li><li>Laminated gift card & sleeve</li></ul>
+        <a class="btn btn-gold" href="#order">Choose Premium</a>
+      </div>
+      <div class="tier rv" style="transition-delay:.16s">
+        <div class="tname">Luxury</div>
+        <div class="price serif">Tk 999<small>+</small></div>
+        <div class="tag">boxed, ribboned, unforgettable</div>
+        <ul><li>Everything in Premium</li><li>Custom original artwork</li><li>Gift box, ribbon & wax seal</li><li>Priority build & support</li></ul>
+        <a class="btn btn-ghost" href="#order">Choose Luxury</a>
+      </div>
+    </div>
+    <p class="pricing-note">+ delivery (Tk 70 inside Dhaka · Tk 130 outside) · secure bKash / Nagad payment</p>
+  </div>
+</section>
+
+<!-- ===================== OCCASIONS ===================== -->
+<section id="occasions">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">For every</div>
+      <h2>Moment worth keeping</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="occ rv">
+      <span>Birthdays</span><span>For <span class="it">Couples</span></span><span>Anniversaries</span>
+      <span>Graduations</span><span>Friendship</span><span>Get Well &amp; Miss You</span>
+      <span>Corporate Thank-You</span><span>Football &amp; Anime art</span><span>Fully <span class="it">Custom</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experience" style="background:linear-gradient(180deg,transparent 0%,#E7E5D3 32%,#EFE4D1 68%,transparent 100%)">
+  <div class="wrap exp-grid">
+    <div class="rv">
+      <div class="eyebrow">Inside the card</div>
+      <h2 class="serif" style="font-size:clamp(30px,4.2vw,46px);line-height:1.1;margin:16px 0 22px">A page made<br>just for them</h2>
+      <p class="lead" style="margin-bottom:30px">Every QR opens a cinematic little webpage — not just a song, but a whole moment that unfolds as they scroll.</p>
+      <div class="feat-list">
+        <div class="f"><div class="fi serif">01</div><div><h4>A heartfelt message</h4><p>Your words, set in beautiful type.</p></div></div>
+        <div class="f"><div class="fi serif">02</div><div><h4>A photo gallery</h4><p>Your favourite memories, together.</p></div></div>
+        <div class="f"><div class="fi serif">03</div><div><h4>Their song</h4><p>An authorised player — fully legal, always.</p></div></div>
+        <div class="f"><div class="fi serif">04</div><div><h4>A voice note &amp; countdown</h4><p>Your real voice, and a moment to count down to.</p></div></div>
+        <div class="f"><div class="fi serif">05</div><div><h4>A hidden surprise</h4><p>One gold button. One last little secret.</p></div></div>
+      </div>
+    </div>
+    <div class="exp-visual rv" style="transition-delay:.1s">
+      <div class="phone" style="transform:rotate(-3deg)">
+        <div class="notch"></div>
+        <div class="screen" style="justify-content:flex-start;padding-top:54px">
+          <div class="oc" style="margin-bottom:8px">Press play</div>
+          <div class="nm serif" style="font-size:30px;margin-bottom:14px">Our Song</div>
+          <div class="bar" style="margin-bottom:18px"><div class="play"></div><div class="wave"></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%">
+            <div style="aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#2c2d22,#181910)"></div>
+            <div style="aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#302f23,#191a11)"></div>
+            <div style="aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#2a2b20,#16170f)"></div>
+            <div style="aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#312f24,#181910)"></div>
+          </div>
+          <div class="msg" style="margin-top:16px;font-size:13px">tap the gold button for your surprise ✦</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== REACTIONS ===================== -->
+<section id="reactions">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="eyebrow">Moments we've made</div>
+      <h2>Real reactions</h2>
+      <div class="divider"></div>
+      <p style="font-size:15px;color:#8b938a;font-family:var(--ui);letter-spacing:.02em">Replace these with your real customer reviews as they come in.</p>
+    </div>
+    <div class="quotes">
+      <div class="quote rv"><div class="stars">★★★★★</div><p>"She actually cried when she scanned it. Worth every taka — thank you DearMoment."</p><div class="who">— Tashfia, Dhaka</div></div>
+      <div class="quote rv" style="transition-delay:.08s"><div class="stars">★★★★★</div><p>"Best anniversary gift I've ever given. The voice note destroyed us both 🥹"</p><div class="who">— Rifat, Chattogram</div></div>
+      <div class="quote rv" style="transition-delay:.16s"><div class="stars">★★★★★</div><p>"Packaging is gorgeous and the page felt so personal. Already ordered two more."</p><div class="who">— Maliha, Sylhet</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ORDER ===================== -->
+<section id="order" style="background:linear-gradient(180deg,transparent 0%,#E7E5D3 32%,#EFE4D1 68%,transparent 100%)">
+  <div class="wrap order-wrap">
+    <div class="order-copy rv">
+      <div class="eyebrow">Start here</div>
+      <h2 class="serif">Make their<br><span class="it gold">moment.</span></h2>
+      <p class="lead">Fill this in and it opens WhatsApp with your order ready to send. We reply fast 🤍</p>
+      <div class="ways">
+        <div class="way"><i style="width:6px;height:6px;background:var(--rose);transform:rotate(45deg);display:inline-block"></i> Or DM us on <b>Instagram</b> &amp; <b>Facebook</b></div>
+        <div class="way"><i style="width:6px;height:6px;background:var(--rose);transform:rotate(45deg);display:inline-block"></i> Pay securely via <b>bKash / Nagad</b></div>
+        <div class="way"><i style="width:6px;height:6px;background:var(--rose);transform:rotate(45deg);display:inline-block"></i> Delivered <b>nationwide</b> in 1–3 days</div>
+      </div>
+    </div>
+    <form id="orderForm">
+      <div class="row2">
+        <div class="field"><label>Your name</label><input name="name" required placeholder="Your name" /></div>
+        <div class="field"><label>Your phone</label><input name="phone" required placeholder="01XXXXXXXXX" /></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Occasion</label>
+          <select name="occasion"><option>Birthday</option><option>Anniversary</option><option>For a couple</option><option>Graduation</option><option>Friendship</option><option>Corporate</option><option>Other</option></select>
+        </div>
+        <div class="field"><label>Package</label>
+          <select name="tier"><option>Basic — Tk 199</option><option selected>Premium — Tk 499</option><option>Luxury — Tk 999+</option></select>
+        </div>
+      </div>
+      <div class="field"><label>Who is it for?</label><input name="recipient" placeholder="Recipient's name" /></div>
+      <div class="field"><label>Your message / any details</label><textarea name="message" placeholder="Tell us what you'd like to say, the song, delivery area…"></textarea></div>
+      <button class="btn btn-gold" type="submit">Send my order on WhatsApp →</button>
+      <div class="form-note">No payment now — we'll confirm everything with you first.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand serif">Dear<b>Moment</b></div>
+        <p>Every Scan. Every Memory.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <a href="#how">How it works</a>
+        <a href="#collection">The collection</a>
+        <a href="#occasions">Occasions</a>
+        <a href="#order">Order now</a>
+      </div>
+      <div class="foot-col">
+        <h5>Connect</h5>
+        <a id="fIG" href="#" target="_blank" rel="noopener">Instagram</a>
+        <a id="fFB" href="#" target="_blank" rel="noopener">Facebook</a>
+        <a id="fWA" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="foot-col">
+        <h5>Good to know</h5>
+        <p>Handcrafted in Bangladesh</p>
+        <p>Delivered nationwide</p>
+        <p>bKash / Nagad accepted</p>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span id="yr"></span> DearMoment. Made with love in Bangladesh.</span>
+      <span>Designed for moments worth keeping.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-gold float-order" href="#order">Order</a>
+
+<script>
+/* ============================================================= */
+/*  ✦  CONFIG — EDIT YOUR DETAILS HERE  ✦                          */
+/* ============================================================= */
+const CONFIG = {
+  whatsapp: "8801XXXXXXXXX",                 // your number, country code 880, no +, no spaces
+  instagram: "https://instagram.com/dearmoment",
+  facebook:  "https://facebook.com/dearmoment"
+};
+/* ============================================================= */
+
+(function(){
+  document.getElementById('fIG').href = CONFIG.instagram;
+  document.getElementById('fFB').href = CONFIG.facebook;
+  document.getElementById('fWA').href = "https://wa.me/"+CONFIG.whatsapp;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // header scroll state
+  const hdr=document.getElementById('hdr');
+  const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>20);
+  onScroll(); addEventListener('scroll',onScroll,{passive:true});
+
+  // mobile menu
+  const burger=document.getElementById('burger'), mm=document.getElementById('mmenu');
+  burger.addEventListener('click',()=>mm.classList.toggle('open'));
+  mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.14});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  setTimeout(()=>document.querySelectorAll('.hero .rv').forEach(el=>el.classList.add('in')),120);
+
+  // mini QR (decorative) in hero card
+  document.getElementById('heroQR').innerHTML =
+    '<svg viewBox="0 0 25 25" shape-rendering="crispEdges">'+
+    (function(){let m="";const p=[[0,0],[18,0],[0,18]];p.forEach(([ox,oy])=>{m+=`<rect x="${ox}" y="${oy}" width="7" height="7" fill="#0d0e0a"/><rect x="${ox+1}" y="${oy+1}" width="5" height="5" fill="#fff"/><rect x="${ox+2}" y="${oy+2}" width="3" height="3" fill="#0d0e0a"/>`;});
+    let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+    for(let y=0;y<25;y++)for(let x=0;x<25;x++){if((x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16))continue;if(rnd()>.55)m+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#0d0e0a"/>`;}
+    return m;})()+'</svg>';
+
+  // order form -> WhatsApp
+  document.getElementById('orderForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const f=new FormData(this), g=k=>(f.get(k)||'').toString().trim();
+    const txt=
+      `Hi DearMoment! I'd like to order ✨\n\n`+
+      `• Name: ${g('name')}\n`+
+      `• Phone: ${g('phone')}\n`+
+      `• Occasion: ${g('occasion')}\n`+
+      `• Package: ${g('tier')}\n`+
+      `• For: ${g('recipient')||'-'}\n`+
+      `• Details: ${g('message')||'-'}`;
+    window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(txt),"_blank");
+  });
+
+  // ---- polish layer ----
+  const pre=document.getElementById('pre');
+  const hidePre=()=>pre&&pre.classList.add('done');
+  addEventListener('load',()=>setTimeout(hidePre,420));
+  setTimeout(hidePre,2200);
+
+  const prog=document.getElementById('prog');
+  const setProg=()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?Math.min(scrollY/h*100,100):0)+'%';};
+  setProg(); addEventListener('scroll',setProg,{passive:true}); addEventListener('resize',setProg);
+
+  const links=[...document.querySelectorAll('.navlinks a')];
+  const spy=new IntersectionObserver((es)=>es.forEach(e=>{
+    if(e.isIntersecting) links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+  }),{rootMargin:'-45% 0px -50% 0px'});
+  ['how','collection','occasions','experience'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el);});
+
+  const sp=document.getElementById('sparkles');
+  if(sp){for(let i=0;i<14;i++){const s=document.createElement('i');const d=4+Math.random()*4;
+    s.style.left=Math.random()*100+'%'; s.style.bottom=(Math.random()*42)+'%';
+    s.style.animationDuration=d+'s'; s.style.animationDelay=(-Math.random()*d)+'s';
+    s.style.opacity=(.5+Math.random()*.5).toFixed(2); sp.appendChild(s);}}
+
+  const qas=[...document.querySelectorAll('.qa')];
+  qas.forEach(q=>q.addEventListener('toggle',()=>{ if(q.open) qas.forEach(o=>{ if(o!==q) o.open=false; }); }));
+})();
+</script>
+</body>
+</html>
